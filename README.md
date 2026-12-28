@@ -1,6 +1,8 @@
 # No Workout
 
-A one-switch menu for GTA VI story mode on a jailbroken PS5. Turn it on and Jason and Lucia stop losing Strength and Cardio when you skip the gym.
+**A one-switch menu for GTA VI story mode on a jailbroken PS5. Turn it on and Jason and Lucia stop losing Strength and Cardio when you skip the gym.**
+
+<img width="3840" height="2160" alt="No Workout Menu Image 1" src="https://github.com/user-attachments/assets/4204f3fe-10ec-471d-a5bc-59c37f02d585" />
 
 ## Compatibility
 
