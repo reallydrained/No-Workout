@@ -1,7 +1,54 @@
 # No Workout
 
-OpenLeonidaMenu (MIT, see LICENSE) cut down to one switch: Jason and Lucia never lose strength or cardio.
-For GTA VI 01.003.001 and 01.002.001, PPSA01547 and PPSA38500.
+A one-switch menu for GTA VI story mode on a jailbroken PS5. Turn it on and Jason and Lucia stop losing Strength and Cardio when you skip the gym.
 
-Build (needs LLVM clang + lld, Python 3.9+, ps5-payload-sdk with PS5_PAYLOAD_SDK set): `make`
-Then send `build/noworkout.elf` to port 9021. Open with R3 + D-pad Right, turn on "No workout".
+## Compatibility
+
+| | Status |
+|---|---|
+| Game 01.003.001 (`PPSA01547`, firmware 14.23) | Menu loads and runs |
+| Game 01.002.001 | Offsets included, **untested** |
+| `PPSA38500` | Supported in code, **untested** |
+| [Leonida Enhanced Edition](https://github.com/lowbit/leonida-enhanced-edition) | Works alongside it |
+
+Stat decay is still being tested over long play.
+
+## Use
+
+1. Load story mode, then send `noworkout.elf` to your PS5 (port 9021, or Payload Manager). If the game is closed, start it within 2 minutes.
+2. Press **R3 + L2** to open the menu.
+3. Turn on **No workout**.
+
+The setting is saved, but send the payload again each time you restart the game. Settings and the log are in `/data/noworkout/`.
+
+It only keeps the training timers topped up. It never writes your levels, and working out still counts.
+
+**Single player only. Back up your save first.**
+
+## Build
+
+On Ubuntu (or WSL on Windows), from the project folder:
+
+```bash
+sudo apt update
+sudo apt install -y make git unzip wget python3 clang-18 lld-18 llvm-18 llvm-18-dev
+export PATH=/usr/lib/llvm-18/bin:$PATH LLVM_CONFIG=/usr/bin/llvm-config-18
+
+wget -P /tmp https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip
+sudo unzip -o -d /opt /tmp/ps5-payload-sdk.zip
+
+# Newer firmware needs a newer crt than the one in the v0.50 zip
+git init /tmp/sdk && cd /tmp/sdk
+git fetch --depth 1 https://github.com/ps5-payload-dev/sdk dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
+git checkout FETCH_HEAD
+sudo env PATH="$PATH" LLVM_CONFIG="$LLVM_CONFIG" PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk make -C crt DESTDIR=/opt/ps5-payload-sdk install
+
+cd -
+make
+```
+
+The payload is written to `build/noworkout.elf`.
+
+## Credits
+
+A cut-down fork of [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by jamesst20, under the MIT license (see `LICENSE`). Built with the [PS5 payload SDK](https://github.com/ps5-payload-dev/sdk).
