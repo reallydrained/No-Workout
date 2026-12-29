@@ -16,13 +16,13 @@
 Stat decay is still being tested over long play. Seems to work properly in testing.
 
 ## Download
-### v1.0.0 can be downloaded from the Releases tab [here](https://github.com/reallydrained/No-Workout/releases/tag/1.0.0).
+### v1.0.1 can be downloaded from the Releases tab [here](https://github.com/reallydrained/No-Workout/releases/tag/1.0.1).
 
 ## Use
 
 1. Load story mode, then send `NoWorkout-v1.0.0.elf` to your PS5 (port 9021, or Payload Manager). If the game is closed, start it within 2 minutes.
-2. Press **R3 + L2** to open the menu.
-3. Turn on **No workout**.
+2. Press **R3 + Square** to open the menu.
+3. Turn on **No Workout**.
 
 The setting is saved, but send the payload again each time you restart the game. Settings and the log are in `/data/noworkout/`.
 

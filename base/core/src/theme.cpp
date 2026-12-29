@@ -17,7 +17,7 @@ struct OpenButton {
 
 /* In the order of openLeftNames and openRightNames. */
 constexpr OpenButton leftButtons[] = {
-    {.button = buttons::l2, .help = "~INPUT_SCRIPT_LT~"},
+    {.button = buttons::square, .help = "~INPUT_SCRIPT_RLEFT~"},
     {.button = buttons::padLeft, .help = "~INPUT_SCRIPT_PAD_LEFT~"},
     {.button = buttons::padUp, .help = "~INPUT_SCRIPT_PAD_UP~"},
     {.button = buttons::padDown, .help = "~INPUT_SCRIPT_PAD_DOWN~"},

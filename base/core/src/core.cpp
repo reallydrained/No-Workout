@@ -163,7 +163,7 @@ void greet() {
     TextWriter out(text);
     out.append("~b~", version::menuName, "~s~ v", version::menu, " loaded~n~Press ");
     writeOpenComboHelp(out);
-    out.append(" to open");
+    out.append(" to open.~n~Use both hands! xD");
     if (showHelp(text)) {
         log("[ol] ready to play, help text shown");
         greeted = true;
@@ -258,9 +258,10 @@ void runFrame() {
     pad.readsSinceTick.store(0);
 
     const bool closed = updateNavigation(canShow);
-    if (canShow && !greeted) {
-        greet();
-    }
+    static uint32_t greetWait;
+	if (canShow && !greeted && ++greetWait > 150U) {
+		greet();
+}
     openCombo.store(canShow ? navigation.openCombo() : 0);
     menuOpen.store(navigation.isOpen());
     menuButtons.store(navigation.usedButtons());
